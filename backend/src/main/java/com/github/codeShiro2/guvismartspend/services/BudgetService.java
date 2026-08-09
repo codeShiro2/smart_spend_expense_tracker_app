@@ -18,6 +18,7 @@ public class BudgetService {
     private final BudgetRepository budgetRepository;
     private final UserService userService;
     private final ExpenseService expenseService;
+    private final NotificationService notificationService;
 
     public BudgetDto setBudget(BudgetDto dto) {
         User user = userService.getUserOrThrow(dto.getUserId());
@@ -48,6 +49,23 @@ public class BudgetService {
         boolean exceeded = budgetAmount.compareTo(BigDecimal.ZERO) > 0 && spent.compareTo(budgetAmount) > 0;
         boolean nearLimit = !exceeded && budgetAmount.compareTo(BigDecimal.ZERO) > 0
                 && spent.compareTo(budgetAmount.multiply(BigDecimal.valueOf(0.9))) >= 0;
+        User user = userService.getUserOrThrow(userId);
+
+        if (exceeded) {
+            notificationService.sendToUser(
+                    user,
+                    "BUDGET_EXCEEDED",
+                    "Budget Exceeded",
+                    "Your budget for " + month + " has been exceeded!"
+            );
+        } else if (nearLimit) {
+            notificationService.sendToUser(
+                    user,
+                    "BUDGET_NEAR_LIMIT",
+                    "Budget Near Limit",
+                    "You are close to your budget limit for " + month + "."
+            );
+        }
         result.put("exceeded", exceeded);
         result.put("nearLimit", nearLimit);
         result.put("message", exceeded ? "Budget exceeded for " + month + "!"

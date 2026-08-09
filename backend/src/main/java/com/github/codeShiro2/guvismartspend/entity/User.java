@@ -3,6 +3,7 @@ package com.github.codeShiro2.guvismartspend.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -22,6 +23,9 @@ public class User {
     private String password;
 
     private LocalDateTime createdAt;
+
+    @OneToMany(mappedBy = "user")
+    private List<Notification> notifications;
 
     @PrePersist
     void onCreate() { this.createdAt = LocalDateTime.now(); }

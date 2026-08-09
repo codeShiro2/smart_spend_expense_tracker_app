@@ -21,6 +21,7 @@ public class ExpenseService {
     private final ExpenseRepository expenseRepository;
     private final CategoryRepository categoryRepository;
     private final UserService userService;
+//    private final NotificationService notificationService;
 
     public ExpenseDto create(ExpenseDto dto) {
         User user = userService.getUserOrThrow(dto.getUserId());
@@ -29,6 +30,7 @@ public class ExpenseService {
         Expense expense = Expense.builder()
                 .user(user).category(category).amount(dto.getAmount())
                 .description(dto.getDescription()).expenseDate(dto.getExpenseDate()).build();
+//        notificationService.checkBudgetAlert(user, expense.getExpenseDate());
         return toDto(expenseRepository.save(expense));
     }
 
