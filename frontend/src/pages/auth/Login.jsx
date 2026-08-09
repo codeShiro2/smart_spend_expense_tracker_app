@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import useAuth from '../../context/useAuth'
 import { login as apiLogin } from '../../api/auth'
 import FormInput from '../../components/FormInput'
@@ -34,8 +34,12 @@ export default function Login() {
     }
   }
 
+  useEffect(() => {
+    // component mounted
+  }, [])
+
   return (
-    <div className="max-w-md mx-auto mt-20 p-6 border rounded">
+    <div className="max-w-md mx-auto mt-20 p-6 border rounded bg-white" style={{borderColor:'#cbd5e1'}}>
       <h2 className="text-2xl mb-4">Sign in</h2>
       <Alert message={error} />
       <form onSubmit={handleSubmit}>

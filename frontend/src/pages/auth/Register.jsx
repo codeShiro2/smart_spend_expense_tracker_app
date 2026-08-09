@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { register as apiRegister } from '../../api/auth'
 import FormInput from '../../components/FormInput'
 import Button from '../../components/Button'
@@ -39,8 +39,12 @@ export default function Register() {
     }
   }
 
+  useEffect(() => {
+    // component mounted
+  }, [])
+
   return (
-    <div className="max-w-md mx-auto mt-20 p-6 border rounded">
+    <div className="max-w-md mx-auto mt-20 p-6 border rounded bg-white" style={{borderColor:'#cbd5e1'}}>
       <h2 className="text-2xl mb-4">Register</h2>
       <Alert message={error} />
       <Alert message={success} type="success" />

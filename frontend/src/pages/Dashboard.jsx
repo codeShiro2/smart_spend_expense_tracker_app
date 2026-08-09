@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getStats } from '../api/dashboard'
 import useAuth from '../context/useAuth'
+import Router from '../router/Router'
 import StatCard from '../components/StatCard'
 import BudgetProgress from '../components/BudgetProgress'
 import CategoryBreakdown from '../components/CategoryBreakdown'
@@ -29,6 +30,15 @@ export default function Dashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, month])
 
+  const { navigate } = Router.useRouter()
+
+  useEffect(() => {
+    if (!user || !user.id) {
+      navigate('/auth/login')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user])
+
   async function fetchStats() {
     if (!user || !user.id) {
       setError('No authenticated user')
@@ -46,9 +56,7 @@ export default function Dashboard() {
     }
   }
 
-  if (!user || !user.id) {
-    return <div className="p-6">Please sign in to view the dashboard.</div>
-  }
+  if (!user || !user.id) return null
 
   return (
     <div className="p-6 space-y-6">
