@@ -19,6 +19,8 @@ SmartSpend is a simple Expense Tracker application developed using **Java**, **S
 - Budget Alert
 - PDF Report Generation
 - Excel Report Generation
+- otp verification and reset password via email
+- send monthly email
 
 ---
 
