@@ -59,14 +59,9 @@ function Route({ path, element }) {
   )
 }
 
-function Router({ children }) {
-  const childrenArr = React.Children.toArray(children)
-
-  // Split layout children (non-Route) and route children
-  const routeChildren = childrenArr.filter((c) => c && c.props && Object.prototype.hasOwnProperty.call(c.props, 'path'))
-  const layoutChildren = childrenArr.filter((c) => !(c && c.props && Object.prototype.hasOwnProperty.call(c.props, 'path')))
-
-  const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/'
+function RouteSwitcher({ routeChildren }) {
+  const { path: current } = useRouter()
+  const currentPath = current.split('?')[0]
 
   // Find first non-wildcard match
   let matched = null
@@ -88,14 +83,24 @@ function Router({ children }) {
     matchedPath = wildcard ? wildcard.props.path : null
   }
 
+  return matched ? (
+    <div data-routed-path={matchedPath}>
+      {matched}
+    </div>
+  ) : null
+}
+
+function Router({ children }) {
+  const childrenArr = React.Children.toArray(children)
+
+  // Split layout children (non-Route) and route children
+  const routeChildren = childrenArr.filter((c) => c && c.props && Object.prototype.hasOwnProperty.call(c.props, 'path'))
+  const layoutChildren = childrenArr.filter((c) => !(c && c.props && Object.prototype.hasOwnProperty.call(c.props, 'path')))
+
   return (
     <RouterProvider>
       {layoutChildren}
-      {matched && (
-        <div data-routed-path={matchedPath}>
-          {matched}
-        </div>
-      )}
+      <RouteSwitcher routeChildren={routeChildren} />
     </RouterProvider>
   )
 }

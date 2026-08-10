@@ -1,7 +1,8 @@
 import './App.css'
+import { useEffect } from 'react'
 import AuthProvider from './context/AuthContext'
+import useAuth from './context/useAuth'
 import Router from './router/Router'
-import ErrorBoundary from './components/ErrorBoundary'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
 import VerifyOtp from './pages/auth/VerifyOtp'
@@ -17,10 +18,24 @@ import Reports from './pages/Reports'
 import ProtectedRoute from './router/ProtectedRoute'
 import Header from './components/Header'
 
+function DefaultRoute() {
+  const { user } = useAuth()
+  const { navigate } = Router.useRouter()
+
+  useEffect(() => {
+    if (user && user.id) {
+      navigate('/dashboard')
+    } else {
+      navigate('/auth/login')
+    }
+  }, [user, navigate])
+
+  return null
+}
+
 function App() {
   return (
     <AuthProvider>
-      <ErrorBoundary>
       <Router>
         <Header />
 
@@ -36,10 +51,9 @@ function App() {
         <Router.Route path="/categories" element={<ProtectedRoute element={<Categories />} />} />
         <Router.Route path="/budgets" element={<ProtectedRoute element={<Budgets />} />} />
         <Router.Route path="/reports" element={<ProtectedRoute element={<Reports />} />} />
-        <Router.Route path="/" element={<ProtectedRoute element={<Dashboard />} />} />
+        <Router.Route path="/" element={<DefaultRoute />} />
         <Router.Route path="*" element={<div className="p-8">Page not found.</div>} />
       </Router>
-      </ErrorBoundary>
     </AuthProvider>
   )
 }
